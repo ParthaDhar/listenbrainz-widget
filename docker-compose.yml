@@ -1,0 +1,31 @@
+services:
+  lb-widget:
+    build: .
+    container_name: lb-widget
+    restart: unless-stopped
+    ports:
+      - "3100:3100"
+    # Use Google DNS to ensure reliable name resolution inside the container
+    dns:
+      - 8.8.8.8
+      - 8.8.4.4
+    environment:
+      PORT: 3100
+      AUTH_REQUIRED: "true"
+      TOKENS_DB_PATH: /app/data/tokens.json
+      TOKEN_ADMIN_SECRET: ${TOKEN_ADMIN_SECRET}
+      # Force IPv4 for outbound requests to CAA / LB API (fixes cover art in many Docker hosts)
+      FORCE_IPV4: "true"
+      CACHE_NOW_SEC: 30
+      CACHE_RECENT_SEC: 300
+      STALE_AFTER_HOURS: 8
+      LB_TIMEOUT_MS: 8000
+      CAA_TIMEOUT_MS: 7000
+      LB_METADATA_TIMEOUT_MS: 8000
+      # Increase wait for first-render cover art fetch
+      COVER_FETCH_WAIT_MS: 5000
+      # Optional: ListenBrainz token for metadata cover-art fallback
+      LB_METADATA_AUTH_TOKEN: ${LB_METADATA_AUTH_TOKEN:-}
+      USER_AGENT: lb-widget/1.0 (https://github.com/parthadhar/listenbrainz-widget)
+    volumes:
+      - ./data:/app/data

@@ -1,0 +1,36 @@
+{
+  "name": "lb-widget",
+  "version": "1.0.0",
+  "description": "Dynamic SVG widget showing your ListenBrainz listening activity",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/parthadhar/listenbrainz-widget.git"
+  },
+  "homepage": "https://github.com/parthadhar/listenbrainz-widget",
+  "bugs": {
+    "url": "https://github.com/parthadhar/listenbrainz-widget/issues"
+  },
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "ops": "bash scripts/lb-widget.sh",
+    "check:syntax": "node --check src/index.js && node --check src/auth.js && node --check src/coverArt.js && node --check src/listenbrainz.js && node --check src/rateLimit.js && node --check src/signedUrl.js && node --check src/svgCard.js && node --check scripts/generate-token.js && node --check scripts/revoke-token.js && node --check scripts/list-tokens.js && node --check scripts/rotate-token.js && node --check scripts/generate-signed-url.js",
+    "token:generate": "node scripts/generate-token.js",
+    "token:revoke": "node scripts/revoke-token.js",
+    "token:list": "node scripts/list-tokens.js",
+    "token:rotate": "node scripts/rotate-token.js",
+    "url:signed": "node scripts/generate-signed-url.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "jimp": "^0.22.12",
+    "undici": "^6.25.0"
+  }
+}
